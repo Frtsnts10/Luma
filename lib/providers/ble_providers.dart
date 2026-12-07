@@ -7,10 +7,9 @@ import '../core/ble/led_protocol.dart';
 import '../core/ble/mock_ble_service.dart';
 import '../core/storage/local_storage.dart';
 
-/// Default BLE mode on first launch. Mock is ON until real UUIDs / frames are
-/// verified on hardware (docs/ble-protocol.md §3). Toggle at runtime from the
-/// Hub's settings sheet; the choice is persisted.
-const bool kUseMockBle = true;
+/// Default BLE mode on first launch. Set to false to use real Bluetooth.
+/// Toggle at runtime from the Hub's settings sheet; the choice is persisted.
+const bool kUseMockBle = false;
 
 /// Overridden in main() with the already-loaded instance.
 final sharedPreferencesProvider = Provider<SharedPreferences>(
