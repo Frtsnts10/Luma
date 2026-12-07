@@ -4,6 +4,7 @@ import 'package:material_ui/material_ui.dart';
 import '../../../core/theme/app_colors.dart';
 import '../../../providers/ble_providers.dart';
 import '../../../providers/preset_provider.dart';
+import 'about_sheet.dart';
 
 Future<void> showAppSettingsSheet(BuildContext context) =>
     showModalBottomSheet<void>(context: context, useSafeArea: true, builder: (_) => const AppSettingsSheet());
@@ -48,12 +49,16 @@ class AppSettingsSheet extends ConsumerWidget {
               Navigator.pop(context);
             },
           ),
-          Padding(
-            padding: const EdgeInsets.fromLTRB(24, 12, 24, 0),
-            child: Text(
-              'Protocol: 9-byte 7E…EF frames (placeholder — verify per docs/ble-protocol.md)',
-              style: t.bodySmall?.copyWith(color: AppColors.textSecondary),
-            ),
+          const Divider(indent: 24, endIndent: 24, color: AppColors.borderSubtle, height: 24),
+          ListTile(
+            contentPadding: const EdgeInsets.symmetric(horizontal: 24),
+            leading: const Icon(Icons.info_outline_rounded),
+            title: const Text('About Luma'),
+            trailing: const Icon(Icons.chevron_right_rounded, color: AppColors.textSecondary),
+            onTap: () {
+              Navigator.pop(context);
+              showAboutSheet(context);
+            },
           ),
         ],
       ),
