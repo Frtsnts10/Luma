@@ -1,12 +1,12 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:led_dmx_controller/app.dart';
-import 'package:led_dmx_controller/core/ble/led_protocol.dart';
-import 'package:led_dmx_controller/core/ble/mock_ble_service.dart';
-import 'package:led_dmx_controller/features/controller/widgets/color_wheel.dart';
-import 'package:led_dmx_controller/features/shared/power_toggle.dart';
-import 'package:led_dmx_controller/providers/ble_providers.dart';
-import 'package:led_dmx_controller/providers/device_list_provider.dart';
+import 'package:luma/app.dart';
+import 'package:luma/core/ble/led_protocol.dart';
+import 'package:luma/core/ble/mock_ble_service.dart';
+import 'package:luma/features/controller/widgets/color_wheel.dart';
+import 'package:luma/features/shared/power_toggle.dart';
+import 'package:luma/providers/ble_providers.dart';
+import 'package:luma/providers/device_list_provider.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
@@ -25,12 +25,12 @@ void main() {
     await tester.pumpWidget(
       ProviderScope(
         overrides: [sharedPreferencesProvider.overrideWithValue(prefs), bleServiceProvider.overrideWithValue(ble)],
-        child: const LedDmxApp(),
+        child: const LumaApp(),
       ),
     );
     await tester.pump(const Duration(milliseconds: 50)); // auto-connect
     await tester.pumpAndSettle();
-    return ProviderScope.containerOf(tester.element(find.byType(LedDmxApp)));
+    return ProviderScope.containerOf(tester.element(find.byType(LumaApp)));
   }
 
   List<String> framesFor(String id) => [

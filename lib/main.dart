@@ -25,5 +25,5 @@ Future<void> main() async {
   // Load prefs once up front so the Hub renders saved devices on first frame.
   final prefs = await SharedPreferences.getInstance();
 
-  runApp(ProviderScope(overrides: [sharedPreferencesProvider.overrideWithValue(prefs)], child: const LedDmxApp()));
+  runApp(ProviderScope(overrides: [sharedPreferencesProvider.overrideWithValue(prefs)], child: const LumaApp()));
 }

@@ -1,4 +1,4 @@
-package com.personal.led_dmx_controller
+package com.personal.luma
 
 import io.flutter.embedding.android.FlutterActivity
 

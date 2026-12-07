@@ -1,6 +1,6 @@
 import 'package:fake_async/fake_async.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:led_dmx_controller/core/ble/command_throttler.dart';
+import 'package:luma/core/ble/command_throttler.dart';
 
 void main() {
   test('continuous pushes are coalesced to ≤1 write per 50ms, latest wins', () {

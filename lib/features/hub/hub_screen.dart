@@ -150,7 +150,7 @@ class _EmptyHub extends StatelessWidget {
           Text('No lights yet', style: Theme.of(context).textTheme.titleMedium),
           const SizedBox(height: 6),
           const Text(
-            'Power on your LED DMX controller, then add it.',
+            'Power on your Luma device, then add it.',
             textAlign: TextAlign.center,
             style: TextStyle(color: AppColors.textSecondary),
           ),

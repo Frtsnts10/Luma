@@ -37,14 +37,14 @@ GoRouter buildRouter() => GoRouter(
   ],
 );
 
-class LedDmxApp extends StatefulWidget {
-  const LedDmxApp({super.key});
+class LumaApp extends StatefulWidget {
+  const LumaApp({super.key});
 
   @override
-  State<LedDmxApp> createState() => _LedDmxAppState();
+  State<LumaApp> createState() => _LumaAppState();
 }
 
-class _LedDmxAppState extends State<LedDmxApp> {
+class _LumaAppState extends State<LumaApp> {
   // One router per app instance (no global navigation state).
   late final GoRouter _router = buildRouter();
 
@@ -57,7 +57,7 @@ class _LedDmxAppState extends State<LedDmxApp> {
   @override
   Widget build(BuildContext context) {
     return MaterialApp.router(
-      title: 'LED DMX',
+      title: 'Luma',
       debugShowCheckedModeBanner: false,
       theme: AppTheme.dark(),
       darkTheme: AppTheme.dark(),

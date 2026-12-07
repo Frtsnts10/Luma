@@ -1,0 +1,58 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 600" width="1600" height="600" fill="none">
+  <defs>
+    <linearGradient id="lumaGrad" x1="180" y1="200" x2="844" y2="824" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#00F0FF"/>
+      <stop offset="32%" stop-color="#5B8CFF"/>
+      <stop offset="65%" stop-color="#A855F7"/>
+      <stop offset="85%" stop-color="#F472B6"/>
+      <stop offset="100%" stop-color="#22D3EE"/>
+    </linearGradient>
+
+    <linearGradient id="innerLGrad" x1="440" y1="340" x2="670" y2="600" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#38BDF8"/>
+      <stop offset="50%" stop-color="#A855F7"/>
+      <stop offset="100%" stop-color="#F472B6"/>
+    </linearGradient>
+
+    <filter id="ambientGlow" x="-40%" y="-40%" width="180%" height="180%">
+      <feGaussianBlur stdDeviation="48" result="blur"/>
+    </filter>
+
+    <filter id="softBloom" x="-20%" y="-20%" width="140%" height="140%">
+      <feGaussianBlur stdDeviation="12" result="blur"/>
+      <feMerge>
+        <feMergeNode in="blur"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+  </defs>
+
+  <!-- Icon Mark -->
+  <g transform="translate(38.40, 18.40) scale(0.55)">
+    <g filter="url(#ambientGlow)" opacity="0.55">
+      <circle cx="512" cy="512" r="310" stroke="url(#lumaGrad)" stroke-width="56"/>
+    </g>
+    <g filter="url(#softBloom)">
+      <circle cx="512" cy="512" r="310" stroke="url(#lumaGrad)" stroke-width="28"/>
+      <path d="M 392.00 226.17 L 392.00 656.00 L 786.53 656.00"
+            stroke="url(#lumaGrad)" stroke-width="28" stroke-linecap="butt" stroke-linejoin="miter"/>
+      <path d="M 462.00 344.00 L 462.00 586.00 L 654.00 586.00"
+            stroke="url(#innerLGrad)" stroke-width="28" stroke-linecap="butt" stroke-linejoin="miter"/>
+    </g>
+  </g>
+
+  <!-- Geometric Vector Wordmark: "Luma" -->
+  <g fill="#F5F5F7">
+    <!-- L -->
+    <path d="M 624 182 H 660 V 348 H 746 V 382 H 624 Z"/>
+
+    <!-- u -->
+    <path d="M 776 236 H 810 V 316 C 810 339 822 353 843 353 C 864 353 878 338 878 313 V 236 H 912 V 382 H 880 V 361 C 869 376 852 385 832 385 C 796 385 776 361 776 320 Z"/>
+
+    <!-- m -->
+    <path d="M 952 236 H 984 V 257 C 995 242 1012 233 1032 233 C 1054 233 1070 243 1079 260 C 1091 243 1110 233 1132 233 C 1167 233 1188 256 1188 296 V 382 H 1154 V 301 C 1154 277 1142 264 1122 264 C 1101 264 1087 278 1087 303 V 382 H 1053 V 301 C 1053 277 1041 264 1021 264 C 1000 264 986 278 986 303 V 382 H 952 Z"/>
+
+    <!-- a -->
+    <path fill-rule="evenodd" d="M 1295 233 C 1317 233 1335 242 1347 257 V 236 H 1380 V 382 H 1347 V 361 C 1335 376 1317 385 1295 385 C 1252 385 1222 353 1222 309 C 1222 265 1252 233 1295 233 Z M 1301 264 C 1275 264 1257 283 1257 309 C 1257 335 1275 354 1301 354 C 1327 354 1346 335 1346 309 C 1346 283 1327 264 1301 264 Z"/>
+  </g>
+</svg>

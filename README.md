@@ -1,4 +1,4 @@
-# LED DMX Controller
+# Luma
 
 Personal Flutter replacement for the `LED LAMP` (`com.ledlamp`) app. OLED-dark, two screens, no bloat, no mic.
 See `CLAUDE.md` (rules), `plan.md` (roadmap) and `docs/ble-protocol.md` (BLE bytes).

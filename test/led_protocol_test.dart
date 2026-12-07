@@ -1,6 +1,6 @@
 import 'package:flutter_test/flutter_test.dart';
-import 'package:led_dmx_controller/core/ble/led_protocol.dart';
-import 'package:led_dmx_controller/models/rgb_pin_order.dart';
+import 'package:luma/core/ble/led_protocol.dart';
+import 'package:luma/models/rgb_pin_order.dart';
 
 void main() {
   const p = LedProtocol();
