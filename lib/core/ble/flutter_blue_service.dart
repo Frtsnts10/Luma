@@ -92,7 +92,9 @@ class FlutterBlueService implements BleService {
 
     _connSubs[deviceId] ??= device.connectionState.listen((state) {
       if (state == BluetoothConnectionState.connected) {
-        _setConnected(deviceId, true);
+        // Do NOT mark connected here — connect() does it after resolving
+        // the write characteristic. Marking early causes silent write drops
+        // during the discoverServices() window.
       } else {
         // Only a drop from a live connection triggers auto-reconnect; the
         // initial "disconnected" emitted before connecting must not.

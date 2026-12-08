@@ -28,12 +28,12 @@ class LedProtocol implements LedProtocolAdapter {
 
   static String _uuid16(String short) => '0000$short-0000-1000-8000-00805f9b34fb';
 
-  static final List<String> knownServiceUuids = [_uuid16('fff0'), _uuid16('ffe0'), _uuid16('ae00')];
+  static final List<String> knownServiceUuids = [_uuid16('ffe0'), _uuid16('fff0'), _uuid16('ae00')];
 
   @override
   List<({String service, String characteristic})> get uuidCandidates => [
-    (service: _uuid16('fff0'), characteristic: _uuid16('fff3')),
     (service: _uuid16('ffe0'), characteristic: _uuid16('ffe1')),
+    (service: _uuid16('fff0'), characteristic: _uuid16('fff3')),
     (service: _uuid16('ae00'), characteristic: _uuid16('ae01')),
   ];
 
