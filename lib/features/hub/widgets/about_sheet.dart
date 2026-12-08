@@ -1,16 +1,21 @@
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
 
+import '../../../core/changelog.dart';
 import '../../../core/theme/app_colors.dart';
+import '../../../core/theme/app_theme.dart';
+import 'changelog_sheet.dart';
 
 Future<void> showAboutSheet(BuildContext context) =>
     showModalBottomSheet<void>(context: context, useSafeArea: true, builder: (_) => const AboutSheet());
 
-class AboutSheet extends StatelessWidget {
+class AboutSheet extends ConsumerWidget {
   const AboutSheet({super.key});
 
   @override
-  Widget build(BuildContext context) {
+  Widget build(BuildContext context, WidgetRef ref) {
     final t = Theme.of(context).textTheme;
+    final version = ref.watch(appVersionProvider);
     return Padding(
       padding: const EdgeInsets.fromLTRB(24, 0, 24, 40),
       child: Column(
@@ -19,7 +24,7 @@ class AboutSheet extends StatelessWidget {
         children: [
           Text('About', style: t.titleLarge),
           const SizedBox(height: 20),
-          _LogoRow(t),
+          _LogoRow(t, version: version),
           const SizedBox(height: 20),
           const Divider(color: AppColors.borderSubtle, height: 1),
           const SizedBox(height: 20),
@@ -41,9 +46,10 @@ class AboutSheet extends StatelessWidget {
 }
 
 class _LogoRow extends StatelessWidget {
-  const _LogoRow(this.t);
+  const _LogoRow(this.t, {required this.version});
 
   final TextTheme t;
+  final String version;
 
   @override
   Widget build(BuildContext context) {
@@ -61,12 +67,25 @@ class _LogoRow extends StatelessWidget {
           child: const Icon(Icons.wb_twilight_rounded, color: Color(0xFF6E6AFF), size: 28),
         ),
         const SizedBox(width: 16),
-        Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            Text('Luma', style: t.titleMedium?.copyWith(fontWeight: FontWeight.w700, letterSpacing: -0.4)),
-            Text('Version 1.0.0', style: t.bodySmall?.copyWith(color: AppColors.textSecondary)),
-          ],
+        Expanded(
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Text('Luma', style: t.titleMedium?.copyWith(fontWeight: FontWeight.w700, letterSpacing: -0.4)),
+              Text(
+                version.isEmpty ? 'Version' : 'Version $version',
+                style: t.bodySmall?.copyWith(color: AppColors.textSecondary, fontFeatures: AppTheme.tabular),
+              ),
+            ],
+          ),
+        ),
+        TextButton.icon(
+          onPressed: () {
+            Navigator.pop(context);
+            showChangelogSheet(context);
+          },
+          icon: const Icon(Icons.history_rounded, size: 16),
+          label: const Text('Changelog'),
         ),
       ],
     );

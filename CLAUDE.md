@@ -33,3 +33,10 @@ A lightweight, personal-use Flutter mobile app replacing the legacy `LED LAMP` (
 1. Decouple BLE transport (`BleManager`) from hardware byte encoding (`LedProtocolAdapter`) so hex commands can be swapped cleanly once sniffed from the physical device.
 2. Always maintain a **Mock BLE Mode** (`kUseMockBle` toggle in debug/settings) so the full UI can be tested on emulators or without physical LEDs powered on.
 3. Isolate device state by `deviceId` so multiple `LED DMX` controllers operate independently and support future Group Control.
+
+## Versioning & Changelog (REQUIRED ON EVERY CHANGE)
+- **Every new feature, bug fix, or notable change MUST update both `pubspec.yaml` and `CHANGELOG.md`:**
+  1. Bump `version: X.Y.Z+B` in `pubspec.yaml` (Semantic Versioning: `MAJOR` for breaking changes, `MINOR` for new features, `PATCH` for fixes/tweaks; always increment `+B`).
+  2. Add a matching top section `## [X.Y.Z] - YYYY-MM-DD` to `CHANGELOG.md` using `### Added`, `### Changed`, `### Fixed`, or `### Removed` headings and `- ` bullet items.
+- `CHANGELOG.md` is bundled as an app asset and powers the in-app Changelog sheet and displayed app version — never hardcode version strings in UI widgets.
+- `test/changelog_test.dart` enforces that `pubspec.yaml` and the latest `CHANGELOG.md` entry stay in sync.

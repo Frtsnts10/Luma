@@ -1,10 +1,13 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
 
+import '../../../core/changelog.dart';
 import '../../../core/theme/app_colors.dart';
+import '../../../core/theme/app_theme.dart';
 import '../../../providers/ble_providers.dart';
 import '../../../providers/preset_provider.dart';
 import 'about_sheet.dart';
+import 'changelog_sheet.dart';
 
 Future<void> showAppSettingsSheet(BuildContext context) =>
     showModalBottomSheet<void>(context: context, useSafeArea: true, builder: (_) => const AppSettingsSheet());
@@ -17,6 +20,7 @@ class AppSettingsSheet extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     final t = Theme.of(context).textTheme;
     final mock = ref.watch(useMockBleProvider);
+    final version = ref.watch(appVersionProvider);
     return Padding(
       padding: const EdgeInsets.only(bottom: 24),
       child: Column(
@@ -50,6 +54,27 @@ class AppSettingsSheet extends ConsumerWidget {
             },
           ),
           const Divider(indent: 24, endIndent: 24, color: AppColors.borderSubtle, height: 24),
+          ListTile(
+            contentPadding: const EdgeInsets.symmetric(horizontal: 24),
+            leading: const Icon(Icons.history_rounded),
+            title: const Text('Changelog'),
+            trailing: Row(
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                if (version.isNotEmpty)
+                  Text(
+                    'v$version',
+                    style: t.bodySmall?.copyWith(color: AppColors.textSecondary, fontFeatures: AppTheme.tabular),
+                  ),
+                const SizedBox(width: 4),
+                const Icon(Icons.chevron_right_rounded, color: AppColors.textSecondary),
+              ],
+            ),
+            onTap: () {
+              Navigator.pop(context);
+              showChangelogSheet(context);
+            },
+          ),
           ListTile(
             contentPadding: const EdgeInsets.symmetric(horizontal: 24),
             leading: const Icon(Icons.info_outline_rounded),
